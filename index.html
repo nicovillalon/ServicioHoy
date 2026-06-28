@@ -138,7 +138,6 @@
     .pro-info { flex:1; min-width:0; }
     .pro-name { font-weight:600; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .pro-trade { font-size:12px; color:var(--text-muted); }
-    .pro-eta { background:rgba(62,207,164,.12); color:var(--success); border-radius:6px; padding:2px 8px; font-size:11px; font-weight:600; white-space:nowrap; }
     .pro-desc { font-size:12px; color:var(--text-muted); line-height:1.5; }
     .pro-actions { display:flex; gap:8px; margin-top:2px; }
     .pro-actions a { flex:1; justify-content:center; }
@@ -203,7 +202,7 @@
     .modal h3 { font-family:'Syne',sans-serif; font-size:18px; font-weight:700; margin-bottom:6px; }
     .modal-sub { font-size:13px; color:var(--text-muted); margin-bottom:20px; }
     .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    @media(max-width:480px){ .form-row{grid-template-columns:1fr;} }
+    @media(max-width:480px){ .form-row {grid-template-columns:1fr;} }
     .field { display:flex; flex-direction:column; gap:5px; margin-bottom:12px; }
     .field label { font-size:12px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:.5px; }
     .field input, .field select, .field textarea {
@@ -354,8 +353,7 @@
   </div>
 </section>
 
-<!-- MODAL AGREGAR -->
-<div class="modal-overlay" id="modalAgregar" onclick="closeMod('modalAgregar',event)">
+<div class="modal-overlay" id="agregar" onclick="closeMod('agregar',event)">
   <div class="modal">
     <h3>Publicar mi servicio</h3>
     <p class="modal-sub">Completá tus datos y aparecés para todos. Es gratis.</p>
@@ -401,14 +399,13 @@
       </select>
     </div>
     <div class="modal-footer">
-      <button class="btn-ghost" onclick="document.getElementById('modalAgregar').classList.remove('open')">Cancelar</button>
+      <button class="btn-ghost" onclick="document.getElementById('agregar').classList.remove('open')">Cancelar</button>
       <button class="btn-primary" id="btnPublicar" onclick="guardarNegocio()">Publicar ahora</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL UBICACION -->
-<div class="modal-overlay" id="modalLocation" onclick="closeMod('modalLocation',event)">
+<div class="modal-overlay" id="location" onclick="closeMod('location',event)">
   <div class="modal">
     <h3>Tu ubicación</h3>
     <p class="modal-sub">Ingresá tu dirección para ver profesionales cerca tuyo.</p>
@@ -417,7 +414,7 @@
       <input type="text" id="f_loc" placeholder="Ej: Av. Vélez Sarsfield 869, Nueva Córdoba"/>
     </div>
     <div class="modal-footer">
-      <button class="btn-ghost" onclick="document.getElementById('modalLocation').classList.remove('open')">Cancelar</button>
+      <button class="btn-ghost" onclick="document.getElementById('location').classList.remove('open')">Cancelar</button>
       <button class="btn-primary" onclick="guardarLocation()">Confirmar</button>
     </div>
   </div>
@@ -428,13 +425,12 @@
 <footer>
   <strong>ServiHogar</strong> — Servicios para el hogar en Córdoba, Argentina<br/>
   Cerrajería · Electricidad · Plomería · Carpintería · Pintura · Gasista · Jardinería · Albañilería<br/><br/>
-  <span style="opacity:.5">© 2025 ServiHogar. Todos los derechos reservados.</span>
+  <span style="opacity:.5">© 2026 ServiHogar. Todos los derechos reservados.</span>
 </footer>
 
-<!-- FIREBASE -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp }
+  import { getFirestore, collection, addDoc, onSnapshot }
     from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -463,6 +459,14 @@
   let TODOS = [];
   let activeFilter = null;
 
+  // ── FUNCIÓN ANTI-XSS (Limpia texto inyectado) ──
+  function escapeHTML(str) {
+    if (!str) return '';
+    return str.replace(/[&<>'"]/g, 
+      tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+    );
+  }
+
   // ── RENDER ──
   function renderPros(list) {
     const el = document.getElementById('prosSwimlane');
@@ -471,27 +475,32 @@
       return;
     }
     el.innerHTML = list.map(p => {
-      const emoji  = CAT_EMOJI[p.cat] || '🔧';
-      const label  = CAT_LABEL[p.cat] || p.cat;
+      const emoji   = CAT_EMOJI[p.cat] || '🔧';
+      const label   = CAT_LABEL[p.cat] || p.cat;
       const tel    = (p.telefono || '').replace(/\D/g,'');
       const waTel  = '549' + tel;
-      const waMsg  = encodeURIComponent(`Hola ${p.nombre}, te contacto desde ServiHogar. Necesito un servicio de ${label}.`);
+      const waMsg  = encodeURIComponent(`Hola ${escapeHTML(p.nombre)}, te contacto desde ServiHogar. Necesito un servicio de ${label}.`);
       const urgBadge = p.urgencia === 'si' ? '<span class="badge-urgencia">🚨 24 hs</span>' : '';
       const nuevoTag = p.esNuevo ? '<span class="badge-nuevo">NUEVO</span>' : '';
+      
+      const nombreLimpio = escapeHTML(p.nombre);
+      const zonaLimpia   = escapeHTML(p.zona);
+      const descLimpia   = escapeHTML(p.desc);
+
       return `
       <div class="pro-card ${p.esNuevo ? 'nuevo' : ''}">
         <div class="pro-top">
           <div class="pro-avatar">${emoji}</div>
           <div class="pro-info">
-            <div class="pro-name">${p.nombre} ${nuevoTag}</div>
-            <div class="pro-trade">${label}${p.zona ? ' · '+p.zona : ''}</div>
+            <div class="pro-name">${nombreLimpio} ${nuevoTag}</div>
+            <div class="pro-trade">${label}${zonaLimpia ? ' · '+zonaLimpia : ''}</div>
           </div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;font-size:12px;">
           <span style="color:var(--accent)">★★★★★</span>
           ${urgBadge}
         </div>
-        ${p.desc ? `<div class="pro-desc">${p.desc}</div>` : ''}
+        ${descLimpia ? `<div class="pro-desc">${descLimpia}</div>` : ''}
         <div class="pro-actions">
           <a class="btn-call" href="tel:${tel}">📞 Llamar</a>
           <a class="btn-wsp" href="https://wa.me/${waTel}?text=${waMsg}" target="_blank">
@@ -504,12 +513,12 @@
   }
 
   // ── ESCUCHAR FIRESTORE EN TIEMPO REAL ──
-  const q = query(collection(db, 'profesionales'), orderBy('creado', 'desc'));
+  const q = collection(db, 'profesionales');
   onSnapshot(q, (snapshot) => {
     const ahora = Date.now();
     TODOS = snapshot.docs.map(doc => {
       const d = doc.data();
-      const ts = d.creado ? d.creado.toMillis() : 0;
+      const ts = d.creado ? d.creado.toMillis() : ahora;
       return { id: doc.id, ...d, esNuevo: (ahora - ts) < 1000 * 60 * 60 * 24 };
     });
     const lista = activeFilter ? TODOS.filter(p => p.cat === activeFilter) : TODOS;
@@ -540,12 +549,12 @@
     try {
       await addDoc(collection(db, 'profesionales'), {
         nombre, telefono, cat, zona, desc, urgencia,
-        creado: serverTimestamp()
+        creado: new Date()
       });
       ['f_nombre','f_telefono','f_zona','f_desc'].forEach(id => document.getElementById(id).value = '');
       document.getElementById('f_oficio').value = '';
       document.getElementById('f_urgencia').value = 'no';
-      document.getElementById('modalAgregar').classList.remove('open');
+      document.getElementById('agregar').classList.remove('open');
       showToast('✅ ¡Servicio publicado! Ya te ven todos.');
       filterBy(cat);
     } catch(e) {
@@ -591,13 +600,13 @@
 <script>
   // funciones no-module
   function openModal(which) {
-    if (which==='agregar')  document.getElementById('modalAgregar').classList.add('open');
-    if (which==='location') document.getElementById('modalLocation').classList.add('open');
+    if (which==='agregar')  document.getElementById('agregar').classList.add('open');
+    if (which==='location') document.getElementById('location').classList.add('open');
   }
   function guardarLocation() {
     const v = document.getElementById('f_loc').value.trim();
     if (v) { document.getElementById('locationText').textContent = v; showToast('📍 Ubicación guardada: '+v); }
-    document.getElementById('modalLocation').classList.remove('open');
+    document.getElementById('location').classList.remove('open');
   }
   function closeMod(id, e) {
     if (e.target === document.getElementById(id)) document.getElementById(id).classList.remove('open');
