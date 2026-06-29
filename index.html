@@ -3,342 +3,215 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ServiHogar - Panel de Gestión Operativa</title>
+    <title>ServiHogar - Gestión de Locales</title>
     
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 
     <style>
-        :root {
-            --bg-color: #f9fbfd;
-            --primary-color: #2c3e50;
-            --accent-blue: #4a90e2;
-            --accent-orange: #f5820d;
-            --card-bg: #ffffff;
-            --text-main: #333333;
-            --text-muted: #7f8c8d;
-            --border-color: #eef2f5;
-        }
-
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: Arial, sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
+            background-color: #f4f4f4;
+            padding: 20px;
         }
 
         header {
-            background-color: var(--card-bg);
-            border-bottom: 1px solid var(--border-color);
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .logo-icon {
-            width: 45px;
-            height: 45px;
-            background: linear-gradient(135deg, #74b9ff, #81ecec);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background-color: #333;
             color: white;
-            font-weight: bold;
-            font-size: 20px;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            border-radius: 4px;
         }
 
-        .logo-text h1 {
-            font-size: 22px;
-            color: var(--primary-color);
-            font-weight: 700;
+        .container {
+            display: flex;
+            gap: 20px;
         }
 
-        .logo-text p {
-            font-size: 12px;
-            color: var(--text-muted);
-            letter-spacing: 1px;
+        .main-content {
+            flex: 2;
         }
 
-        .main-container {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 30px;
-            padding: 40px;
+        .sidebar {
             flex: 1;
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            height: fit-content;
         }
 
-        @media (max-width: 1024px) {
-            .main-container {
-                grid-template-columns: 1fr;
-            }
+        .form-section, .table-section {
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 20px;
         }
 
-        .section-title {
-            font-size: 18px;
-            color: var(--primary-color);
+        h2 {
             margin-bottom: 15px;
-            font-weight: 600;
-        }
-
-        /* Bloques de Formulario (Dinámica Antigua) */
-        .form-box {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 25px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.01);
+            color: #333;
+            font-size: 18px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 5px;
         }
 
         .form-group {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
             margin-bottom: 15px;
         }
 
-        input, select {
-            width: 100%;
-            padding: 12px 16px;
-            border: 1px solid #dcdde1;
-            border-radius: 8px;
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
             font-size: 14px;
-            background-color: #fafbfc;
-            color: var(--text-main);
-            transition: all 0.2s;
         }
 
-        input:focus, select:focus {
-            outline: none;
-            border-color: var(--accent-blue);
-            background-color: #fff;
-            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        input[type="text"], select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
         }
 
         button {
-            padding: 12px 24px;
-            background-color: var(--accent-blue);
+            background-color: #333;
             color: white;
+            padding: 10px 15px;
             border: none;
-            border-radius: 8px;
-            font-weight: 600;
+            border-radius: 4px;
             cursor: pointer;
-            transition: background 0.2s;
+            font-weight: bold;
         }
 
         button:hover {
-            background-color: #357abd;
-        }
-
-        /* Tabla / Lista Dinámica Estilo Limpio */
-        .data-table-container {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.01);
+            background-color: #555;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
             text-align: left;
             font-size: 14px;
         }
 
         th {
-            background-color: #f8fafc;
-            color: var(--primary-color);
-            padding: 16px;
-            font-weight: 600;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        td {
-            padding: 16px;
-            border-bottom: 1px solid var(--border-color);
-            color: var(--text-main);
-        }
-
-        tr:last-child td {
-            border-bottom: none;
+            background-color: #f2f2f2;
+            color: #333;
         }
 
         .btn-delete {
-            background-color: #fff5f5;
-            color: #e53e3e;
-            padding: 6px 12px;
-            border-radius: 6px;
+            background-color: #d9534f;
+            color: white;
+            padding: 5px 10px;
             font-size: 12px;
         }
 
         .btn-delete:hover {
-            background-color: #fed7d7;
+            background-color: #c9302c;
         }
 
-        /* Panel Lateral Informativo (Firebase) */
-        .firebase-panel {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.01);
-            position: sticky;
-            top: 40px;
+        .firebase-step {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ccc;
         }
 
-        .firebase-header {
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 15px;
-            margin-bottom: 25px;
+        .firebase-step:last-child {
+            border-bottom: none;
         }
 
-        .firebase-header h2 {
-            font-size: 20px;
-            color: var(--accent-orange);
-            font-weight: 600;
-        }
-
-        .step-list {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .step-item {
-            display: flex;
-            gap: 15px;
-            align-items: flex-start;
-        }
-
-        .step-number {
-            background-color: #fff3e0;
-            color: #e65100;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 14px;
-            flex-shrink: 0;
-        }
-
-        .step-content h4 {
-            font-size: 14px;
-            color: var(--primary-color);
-            margin-bottom: 4px;
-        }
-
-        .step-content p {
-            font-size: 12px;
-            color: var(--text-muted);
-            line-height: 1.4;
+        .firebase-step h4 {
+            color: #d9534f;
+            margin-bottom: 5px;
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo-container">
-            <div class="logo-icon">🏠</div>
-            <div class="logo-text">
-                <h1>ServiHogar</h1>
-                <p>OFICIOS A DOMICILIO</p>
-            </div>
-        </div>
+        <h1>ServiHogar - Oficios a Domicilio</h1>
     </header>
 
-    <div class="main-container">
-        <div>
-            <div class="form-box">
-                <h2 class="section-title">📍 Registrar Nuevo Local / Base</h2>
+    <div class="container">
+        <div class="main-content">
+            <div class="form-section">
+                <h2>Agregar Nuevo Local</h2>
                 <form id="localForm">
                     <div class="form-group">
-                        <input type="text" id="localNombre" placeholder="Nombre del Local (ej. Zona Norte)" required>
-                        <input type="text" id="localDireccion" placeholder="Dirección o Cobertura" required>
+                        <label for="localNombre">Nombre del Local:</label>
+                        <input type="text" id="localNombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="localDireccion">Dirección / Cobertura:</label>
+                        <input type="text" id="localDireccion" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="localEstado">Estado:</label>
                         <select id="localEstado">
-                            <option value="Abierto">Abierto • Horario Habitual</option>
-                            <option value="Guardia">Guardia 24 Horas</option>
-                            <option value="Cerrado">Cerrado Temporalmente</option>
+                            <option value="Abierto">Abierto</option>
+                            <option value="Guardia 24hs">Guardia 24hs</option>
+                            <option value="Cerrado">Cerrado</option>
                         </select>
                     </div>
-                    <button type="submit">Agregar a Firebase</button>
+                    <button type="submit">Guardar Local</button>
                 </form>
             </div>
 
-            <h2 class="section-title">📋 Locales Sincronizados en Tiempo Real</h2>
-            <div class="data-table-container">
+            <div class="table-section">
+                <h2>Locales en la Base de Datos</h2>
                 <table>
                     <thead>
                         <tr>
-                            <th>Local / Identificación</th>
-                            <th>Ubicación / Cobertura</th>
-                            <th>Estado Actual</th>
+                            <th>Nombre</th>
+                            <th>Dirección</th>
+                            <th>Estado</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
                     <tbody id="localesTableBody">
                         <tr>
-                            <td colspan="4" style="text-align: center; color: var(--text-muted);">Cargando bases desde Firestore...</td>
+                            <td colspan="4" style="text-align: center;">Conectando con Firestore...</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <div>
-            <div class="firebase-panel">
-                <div class="firebase-header">
-                    <h2>Cómo Actúa Firebase</h2>
-                </div>
-                <div class="step-list">
-                    <div class="step-item">
-                        <div class="step-number">1</div>
-                        <div class="step-content">
-                            <h4>Registra su servicio</h4>
-                            <p>El cliente o administrador inserta la sucursal o pedido y viaja directo a la nube.</p>
-                        </div>
-                    </div>
-                    <div class="step-item">
-                        <div class="step-number">2</div>
-                        <div class="step-content">
-                            <h4>Datos Seguros</h4>
-                            <p>Colecciones estructuradas mediante reglas de seguridad de Firebase.</p>
-                        </div>
-                    </div>
-                    <div class="step-item">
-                        <div class="step-number">3</div>
-                        <div class="step-content">
-                            <h4>Sincronización en Tiempo Real</h4>
-                            <p>Usa la directiva onSnapshot() para actualizar la tabla sin recargar la página.</p>
-                        </div>
-                    </div>
-                </div>
+        <div class="sidebar">
+            <h2>Cómo Actúa Firebase</h2>
+            <div class="firebase-step">
+                <h4>1. Registra su servicio</h4>
+                <p>Inserta los datos desde este formulario y se envían de inmediato a la nube.</p>
+            </div>
+            <div class="firebase-step">
+                <h4>2. Datos Seguros</h4>
+                <p>Almacenamiento protegido y estructurado en colecciones de Firestore.</p>
+            </div>
+            <div class="firebase-step">
+                <h4>3. Sincronización RealTime</h4>
+                <p>Cualquier cambio se refleja en la tabla automáticamente sin recargar.</p>
             </div>
         </div>
     </div>
 
     <script>
-        // 1. Configuración de tu proyecto (Reemplaza con tus llaves antiguas)
+        // Configura aquí tus credenciales del proyecto original
         const firebaseConfig = {
             apiKey: "TU_API_KEY",
             authDomain: "TU_PROJECT.firebaseapp.com",
@@ -348,11 +221,11 @@
             appId: "TU_APP_ID"
         };
 
-        // Inicializar Firebase
+        // Inicialización
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
 
-        // 2. Enviar datos a Firestore (Agregar Local)
+        // Guardar Local en Firebase
         document.getElementById('localForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             
@@ -369,18 +242,18 @@
                 });
                 document.getElementById('localForm').reset();
             } catch (error) {
-                console.error("Error al guardar en Firebase: ", error);
+                alert("Error al guardar: " + error);
             }
         });
 
-        // 3. Escuchar datos en Tiempo Real (Pintar la tabla dinámicamente)
+        // Escuchar cambios en Tiempo Real
         db.collection('locales').orderBy('fechaCreacion', 'desc')
           .onSnapshot((snapshot) => {
                 const tbody = document.getElementById('localesTableBody');
-                tbody.innerHTML = ''; // Limpiar tabla antes de actualizar
+                tbody.innerHTML = '';
 
-                if(snapshot.empty) {
-                    tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted);">No hay locales registrados.</td></tr>`;
+                if (snapshot.empty) {
+                    tbody.innerHTML = `<tr><td colspan="4" style="text-align: center;">No hay locales registrados aún.</td></tr>`;
                     return;
                 }
 
@@ -389,24 +262,26 @@
                     const tr = document.createElement('tr');
                     
                     tr.innerHTML = `
-                        <td><strong>${local.nombre || 'Sin nombre'}</strong></td>
-                        <td>${local.direccion || 'Sin dirección'}</td>
-                        <td><span style="font-weight:600; color: ${local.estado === 'Abierto' ? '#2e7d32' : '#e65100'}">${local.estado}</span></td>
+                        <td><strong>${local.nombre || ''}</strong></td>
+                        <td>${local.direccion || ''}</td>
+                        <td>${local.estado || ''}</td>
                         <td>
                             <button class="btn-delete" onclick="eliminarLocal('${doc.id}')">Eliminar</button>
                         </td>
                     `;
                     tbody.appendChild(tr);
                 });
+          }, (error) => {
+              console.log("Error de conexión: ", error);
           });
 
-        // 4. Función para Eliminar de Firebase
+        // Eliminar un documento por su ID
         async function eliminarLocal(id) {
-            if(confirm('¿Seguro que deseas eliminar este local?')) {
+            if (confirm('¿Deseas eliminar este local de la base de datos?')) {
                 try {
                     await db.collection('locales').doc(id).delete();
                 } catch (error) {
-                    console.error("Error al eliminar: ", error);
+                    alert("Error al eliminar: " + error);
                 }
             }
         }
