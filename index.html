@@ -9,227 +9,254 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg:#0F1923; --bg-card:#1C2A35; --bg-card2:#243444;
-      --accent:#F5A623; --accent2:#E8892A;
-      --text:#E8E4DC; --text-muted:#8A9BAD;
-      --border:#2C3E4E; --success:#3ECFA4; --danger:#E05A5A;
-      --whatsapp:#25D366; --radius:14px; --radius-sm:8px;
+      --bg: #0A0F14; 
+      --bg-card: #141B22; 
+      --bg-card2: #1B242D;
+      --accent: #FF9F1C; 
+      --accent2: #E76F51;
+      --text: #F4F6F8; 
+      --text-muted: #8E9A86;
+      --border: #222E3A; 
+      --success: #2EC4B6; 
+      --danger: #E63946;
+      --whatsapp: #25D366; 
+      --radius: 16px; 
+      --radius-sm: 10px;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.15);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.25);
+      --glow: 0 0 15px rgba(255, 159, 28, 0.2);
     }
-    html { scroll-behavior:smooth; }
-    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; font-size:14px; min-height:100vh; }
+    
+    /* SCROLLBARS PERSONALIZADOS */
+    ::-webkit-scrollbar { width: 8px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 100px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; min-height: 100vh; -webkit-font-smoothing: antialiased; }
 
     /* HEADER */
     header {
-      position:sticky; top:0; z-index:100;
-      background:rgba(15,25,35,0.95); backdrop-filter:blur(12px);
-      border-bottom:1px solid var(--border);
-      height:68px; display:flex; align-items:center; padding:0 24px; gap:16px;
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10, 15, 20, 0.85); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 72px; display: flex; align-items: center; padding: 0 24px; gap: 20px;
     }
-    .logo { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; letter-spacing:-0.5px; white-space:nowrap; }
-    .logo span { color:var(--accent); }
-    .search-wrap { flex:1; max-width:520px; margin:0 auto; position:relative; }
+    .logo { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; }
+    .logo span { color: var(--accent); }
+    
+    .search-wrap { flex: 1; max-width: 520px; margin: 0 auto; position: relative; }
     .search-wrap input {
-      width:100%; background:var(--bg-card); border:1px solid var(--border);
-      border-radius:100px; height:42px; padding:0 48px 0 44px;
-      color:var(--text); font-family:'Inter',sans-serif; font-size:14px; outline:none; transition:border-color .2s;
+      width: 100%; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 100px; height: 46px; padding: 0 48px 0 44px;
+      color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; outline: none; 
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .search-wrap input::placeholder { color:var(--text-muted); }
-    .search-wrap input:focus { border-color:var(--accent); }
-    .search-icon { position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--text-muted); pointer-events:none; }
+    .search-wrap input::placeholder { color: var(--text-muted); }
+    .search-wrap input:focus { border-color: var(--accent); box-shadow: var(--glow); background: var(--bg-card2); }
+    .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; font-size: 14px; }
     .search-tool {
-      position:absolute; right:8px; top:50%; transform:translateY(-50%);
-      width:28px; height:28px; background:var(--accent); border-radius:6px;
-      display:flex; align-items:center; justify-content:center; font-size:14px; cursor:pointer; user-select:none;
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      width: 28px; height: 28px; background: rgba(255, 159, 28, 0.15); color: var(--accent); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; user-select: none;
     }
-    .header-actions { display:flex; align-items:center; gap:10px; white-space:nowrap; }
+
+    .header-actions { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
     .btn-ghost {
-      background:none; border:1px solid var(--border); color:var(--text);
-      border-radius:100px; padding:8px 16px; font-size:13px; font-weight:500; cursor:pointer; transition:border-color .2s;
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+      border-radius: 100px; padding: 10px 18px; font-size: 13px; font-weight: 500; cursor: pointer; 
+      transition: all 0.2s ease;
     }
-    .btn-ghost:hover { border-color:var(--accent); }
+    .btn-ghost:hover { border-color: var(--text-muted); background: rgba(255,255,255,0.03); }
+    
     .btn-primary {
-      background:var(--accent); border:none; color:#0F1923;
-      border-radius:100px; padding:8px 18px; font-size:13px; font-weight:600; cursor:pointer; transition:background .2s;
+      background: var(--accent); border: none; color: #0A0F14;
+      border-radius: 100px; padding: 10px 22px; font-size: 13px; font-weight: 600; cursor: pointer; 
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 12px rgba(255,159,28,0.2);
     }
-    .btn-primary:hover { background:var(--accent2); }
-    .btn-wsp {
-      background:var(--whatsapp); border:none; color:#fff;
-      border-radius:100px; padding:7px 14px; font-size:12px; font-weight:600;
-      cursor:pointer; display:flex; align-items:center; gap:5px; text-decoration:none; transition:opacity .2s;
-    }
-    .btn-wsp:hover { opacity:.85; }
-    .btn-call {
-      background:var(--bg-card2); border:1px solid var(--border); color:var(--text);
-      border-radius:100px; padding:7px 14px; font-size:12px; font-weight:600;
-      cursor:pointer; display:flex; align-items:center; gap:5px; text-decoration:none; transition:border-color .2s;
-    }
-    .btn-call:hover { border-color:var(--accent); color:var(--accent); }
+    .btn-primary:hover { background: #ffae33; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(255,159,28,0.3); }
+    .btn-primary:active { transform: translateY(0); }
 
     /* HERO */
     .hero {
-      padding:56px 24px 40px; max-width:1080px; margin:0 auto;
-      display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px;
+      padding: 64px 24px 48px; max-width: 1080px; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;
     }
-    .hero-eyebrow { font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--accent); }
-    .hero h1 { font-family:'Syne',sans-serif; font-size:clamp(30px,5vw,54px); font-weight:800; line-height:1.1; letter-spacing:-1px; }
-    .hero h1 em { font-style:normal; color:var(--accent); }
-    .hero-sub { color:var(--text-muted); font-size:15px; max-width:460px; line-height:1.6; }
+    .hero-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); background: rgba(255, 159, 28, 0.08); padding: 4px 12px; border-radius: 100px; }
+    .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; color: #FFF; }
+    .hero h1 em { font-style: normal; color: var(--accent); position: relative; }
+    .hero-sub { color: var(--text-muted); font-size: 16px; max-width: 520px; line-height: 1.6; }
+    
     .location-bar {
-      display:flex; gap:10px; align-items:center; background:var(--bg-card);
-      border:1px solid var(--border); border-radius:var(--radius);
-      padding:12px 16px; width:100%; max-width:500px; margin-top:6px; cursor:pointer; transition:border-color .2s;
+      display: flex; gap: 12px; align-items: center; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 20px; width: 100%; max-width: 500px; margin-top: 10px; cursor: pointer; 
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: var(--shadow-sm);
     }
-    .location-bar:hover { border-color:var(--accent); }
-    .loc-icon { color:var(--accent); font-size:18px; }
-    .loc-text { flex:1; font-size:14px; color:var(--text-muted); }
-    .loc-cta { font-size:13px; font-weight:600; color:var(--accent); }
-    .trust { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin-top:6px; }
-    .trust-item { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted); }
-    .trust-item .dot { color:var(--success); }
+    .location-bar:hover { border-color: var(--accent); background: var(--bg-card2); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .loc-icon { color: var(--accent); font-size: 18px; }
+    .loc-text { flex: 1; font-size: 14px; color: var(--text-muted); text-align: left; }
+    .loc-cta { font-size: 13px; font-weight: 600; color: var(--accent); }
+
+    .trust { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+    .trust-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
+    .trust-item .dot { color: var(--success); font-size: 8px; }
 
     /* SECTION */
-    .section { max-width:1080px; margin:0 auto; padding:0 24px 48px; }
-    .section-header { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:18px; }
-    .section-title { font-family:'Syne',sans-serif; font-size:20px; font-weight:700; }
-    .section-link { font-size:13px; color:var(--accent); font-weight:500; cursor:pointer; }
-    .section-link:hover { text-decoration:underline; }
+    .section { max-width: 1080px; margin: 0 auto; padding: 0 24px 56px; }
+    .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px; }
+    .section-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+    .section-link { font-size: 13px; color: var(--accent); font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
+    .section-link:hover { opacity: 0.8; text-decoration: underline; }
 
     /* GRID SERVICIOS */
-    .services-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-    @media(max-width:768px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    @media(max-width:900px){ .services-grid{grid-template-columns: repeat(2, 1fr);} }
+    @media(max-width:480px){ .services-grid{grid-template-columns: 1fr;} }
+    
     .service-card {
-      background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
-      padding:22px 16px 18px; display:flex; flex-direction:column; align-items:center;
-      gap:10px; text-align:center; cursor:pointer;
-      transition:border-color .2s, transform .2s, background .2s; position:relative; overflow:hidden;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px 20px; display: flex; flex-direction: column; align-items: center;
+      gap: 12px; text-align: center; cursor: pointer; position: relative; overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: var(--shadow-sm);
     }
-    .service-card::before {
-      content:''; position:absolute; top:0; left:0; right:0; height:3px;
-      background:var(--card-color,var(--accent)); opacity:0; transition:opacity .2s;
+    .service-card::after {
+      content: ''; position: absolute; inset: 0; border-radius: var(--radius);
+      border: 1px solid var(--card-color, var(--accent)); opacity: 0; transition: opacity 0.3s; pointer-events: none;
     }
-    .service-card:hover { border-color:var(--card-color,var(--accent)); transform:translateY(-3px); background:var(--bg-card2); }
-    .service-card:hover::before { opacity:1; }
+    .service-card:hover { transform: translateY(-4px); background: var(--bg-card2); box-shadow: var(--shadow-md); }
+    .service-card:hover::after { opacity: 0.4; }
+    
     .service-icon {
-      width:60px; height:60px; background:var(--icon-bg,rgba(245,166,35,.12));
-      border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:27px; transition:transform .2s;
+      width: 64px; height: 64px; background: var(--icon-bg, rgba(255,159,28,0.08));
+      border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 28px; 
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
-    .service-card:hover .service-icon { transform:scale(1.1) rotate(-4deg); }
-    .service-name { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; }
-    .service-desc { font-size:12px; color:var(--text-muted); line-height:1.5; }
-    .service-badge { background:rgba(62,207,164,.12); color:var(--success); border-radius:100px; padding:3px 10px; font-size:11px; font-weight:600; }
-    .service-badge.urgent { background:rgba(224,90,90,.12); color:var(--danger); }
-
-    /* SWIMLANE */
-    .swimlane { display:flex; gap:14px; overflow-x:auto; padding-bottom:8px; scrollbar-width:none; min-height:180px; }
-    .swimlane::-webkit-scrollbar { display:none; }
-    .pro-card {
-      min-width:230px; background:var(--bg-card); border:1px solid var(--border);
-      border-radius:var(--radius); padding:16px; flex-shrink:0;
-      display:flex; flex-direction:column; gap:10px; transition:border-color .2s, transform .2s;
-    }
-    .pro-card:hover { transform:translateY(-2px); border-color:var(--accent); }
-    .pro-card.nuevo { border-color:var(--accent); }
-    .pro-top { display:flex; align-items:center; gap:10px; }
-    .pro-avatar {
-      width:46px; height:46px; border-radius:50%; background:var(--bg-card2);
-      display:flex; align-items:center; justify-content:center; font-size:20px;
-      border:2px solid var(--border); flex-shrink:0;
-    }
-    .pro-info { flex:1; min-width:0; }
-    .pro-name { font-weight:600; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .pro-trade { font-size:12px; color:var(--text-muted); }
-    .pro-desc { font-size:12px; color:var(--text-muted); line-height:1.5; }
-    .pro-actions { display:flex; gap:8px; margin-top:2px; }
-    .pro-actions a { flex:1; justify-content:center; }
-    .badge-nuevo { background:rgba(245,166,35,.15); color:var(--accent); border-radius:4px; padding:2px 7px; font-size:10px; font-weight:700; }
-    .badge-urgencia { font-size:10px; color:var(--danger); font-weight:600; }
-
-    /* BANNER */
-    .banner-urgencias { max-width:1080px; margin:0 auto 48px; padding:0 24px; }
-    .banner-inner {
-      background:linear-gradient(135deg,#1a0a00 0%,#2d1500 50%,#1C2A35 100%);
-      border:1px solid var(--accent2); border-radius:var(--radius);
-      padding:28px 32px; display:flex; align-items:center; gap:24px; flex-wrap:wrap;
-    }
-    .banner-icon { font-size:40px; }
-    .banner-text { flex:1; }
-    .banner-text h3 { font-family:'Syne',sans-serif; font-size:20px; font-weight:700; margin-bottom:6px; }
-    .banner-text p { font-size:13px; color:var(--text-muted); line-height:1.5; }
-    .banner-text strong { color:var(--accent); }
-
-    /* COMO FUNCIONA */
-    .how-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-    @media(max-width:640px){ .how-grid{grid-template-columns:1fr;} }
-    .how-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:24px 20px; }
-    .how-number { font-family:'Syne',sans-serif; font-size:36px; font-weight:800; color:var(--accent); opacity:.35; line-height:1; margin-bottom:12px; }
-    .how-card h4 { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; margin-bottom:6px; }
-    .how-card p { font-size:13px; color:var(--text-muted); line-height:1.6; }
+    .service-card:hover .service-icon { transform: scale(1.12) rotate(-4deg); }
+    .service-name { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; color: #FFF; }
+    .service-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .service-badge { background: rgba(46,196,182,0.1); color: var(--success); border-radius: 100px; padding: 4px 12px; font-size: 11px; font-weight: 600; margin-top: auto; }
+    .service-badge.urgent { background: rgba(230,57,70,0.1); color: var(--danger); }
 
     /* CHIPS */
-    .chip-bar { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:18px; scrollbar-width:none; }
-    .chip-bar::-webkit-scrollbar { display:none; }
+    .chip-bar { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 12px; margin-bottom: 20px; scrollbar-width: none; }
+    .chip-bar::-webkit-scrollbar { display: none; }
     .chip {
-      white-space:nowrap; background:var(--bg-card); border:1px solid var(--border);
-      border-radius:100px; padding:6px 16px; font-size:13px; font-weight:500; cursor:pointer; transition:all .15s;
+      white-space: nowrap; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 100px; padding: 8px 18px; font-size: 13px; font-weight: 500; cursor: pointer; 
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); color: var(--text-muted);
     }
-    .chip:hover, .chip.active { background:var(--accent); border-color:var(--accent); color:#0F1923; }
+    .chip:hover { border-color: var(--text-muted); color: var(--text); }
+    .chip.active { background: var(--accent); border-color: var(--accent); color: #0A0F14; font-weight: 600; box-shadow: var(--glow); }
 
-    /* LOADING */
-    .loading-state {
-      display:flex; align-items:center; gap:10px;
-      color:var(--text-muted); font-size:13px; padding:20px 0;
+    /* SWIMLANE */
+    .swimlane { display: flex; gap: 16px; overflow-x: auto; padding: 4px 4px 16px; scrollbar-width: thin; min-height: 220px; }
+    
+    .pro-card {
+      width: 290px; background: linear-gradient(145deg, var(--bg-card) 0%, rgba(20,27,34,0.6) 100%); 
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; flex-shrink: 0;
+      display: flex; flex-direction: column; gap: 12px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-sm); position: relative;
     }
-    .spinner {
-      width:18px; height:18px; border:2px solid var(--border);
-      border-top-color:var(--accent); border-radius:50%;
-      animation:spin .7s linear infinite;
+    .pro-card:hover { transform: translateY(-4px); border-color: rgba(255,159,28,0.4); box-shadow: var(--shadow-md); }
+    .pro-card.nuevo { border-color: rgba(255,159,28,0.3); background: linear-gradient(145deg, var(--bg-card2) 0%, var(--bg-card) 100%); }
+    
+    .pro-top { display: flex; align-items: center; gap: 12px; }
+    .pro-avatar {
+      width: 50px; height: 50px; border-radius: 50%; background: var(--bg-card2);
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      border: 1px solid var(--border); flex-shrink: 0; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
     }
+    .pro-info { flex: 1; min-width: 0; }
+    .pro-name { font-weight: 600; font-size: 15px; color: #FFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 6px; }
+    .pro-trade { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .pro-desc { font-size: 13px; color: #B2C0C9; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 58px; }
+    
+    .pro-meta { display: flex; gap: 8px; align-items: center; font-size: 12px; margin-top: auto; }
+    .stars { color: var(--accent); letter-spacing: 1px; }
+    .badge-nuevo { background: rgba(255,159,28,0.12); color: var(--accent); border-radius: 4px; padding: 2px 6px; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .badge-urgencia { background: rgba(230,57,70,0.12); color: var(--danger); border-radius: 4px; padding: 2px 6px; font-size: 9px; font-weight: 600; }
+
+    .pro-actions { display: flex; gap: 8px; margin-top: 4px; }
+    .pro-actions a {
+      flex: 1; justify-content: center; border-radius: 100px; padding: 9px 12px; font-size: 12px; font-weight: 600;
+      display: flex; align-items: center; gap: 6px; text-decoration: none; transition: all 0.2s ease;
+    }
+    .btn-call { background: var(--bg-card2); border: 1px solid var(--border); color: var(--text); }
+    .btn-call:hover { border-color: var(--text-muted); background: rgba(255,255,255,0.02); }
+    .btn-wsp { background: var(--whatsapp); color: #FFF; box-shadow: 0 4px 10px rgba(37,211,102,0.15); }
+    .btn-wsp:hover { opacity: 0.9; transform: translateY(-0.5px); box-shadow: 0 6px 14px rgba(37,211,102,0.25); }
+
+    /* BANNER URGENCIAS */
+    .banner-urgencias { max-width: 1080px; margin: 0 auto 56px; padding: 0 24px; }
+    .banner-inner {
+      background: linear-gradient(135deg, rgba(230,57,70,0.07) 0%, rgba(20,27,34,0.6) 100%);
+      border: 1px solid rgba(230,57,70,0.25); border-radius: var(--radius);
+      padding: 32px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; box-shadow: var(--shadow-sm);
+    }
+    .banner-icon { font-size: 42px; background: rgba(230,57,70,0.1); width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .banner-text { flex: 1; min-width: 260px; }
+    .banner-text h3 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 6px; color: #FFF; }
+    .banner-text p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+    .banner-text strong { color: var(--danger); font-weight: 600; }
+    .btn-danger { background: var(--danger); border: none; color: #FFF; border-radius: 100px; padding: 12px 24px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(230,57,70,0.2); }
+    .btn-danger:hover { background: #f34754; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(230,57,70,0.3); }
+
+    /* COMO FUNCIONA */
+    .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media(max-width:640px){ .how-grid{grid-template-columns: 1fr;} }
+    .how-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px; box-shadow: var(--shadow-sm); }
+    .how-number { font-family: 'Syne', sans-serif; font-size: 40px; font-weight: 800; color: var(--accent); opacity: .15; line-height: 1; margin-bottom: 12px; }
+    .how-card h4 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; margin-bottom: 6px; color: #FFF; }
+    .how-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+    /* LOADING & EMPTY */
+    .loading-state { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: 14px; padding: 40px 16px; width: 100%; }
+    .spinner { width: 20px; height: 20px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
     @keyframes spin { to{transform:rotate(360deg);} }
 
     /* MODAL */
     .modal-overlay {
-      display:none; position:fixed; inset:0;
-      background:rgba(0,0,0,.75); backdrop-filter:blur(4px);
-      z-index:200; align-items:center; justify-content:center;
+      display: none; position: fixed; inset: 0; background: rgba(5,7,10,0.8); backdrop-filter: blur(8px); z-index: 200; align-items: center; justify-content: center;
     }
-    .modal-overlay.open { display:flex; }
+    .modal-overlay.open { display: flex; }
     .modal {
-      background:var(--bg-card); border:1px solid var(--border);
-      border-radius:var(--radius); padding:28px; max-width:460px; width:92%;
-      animation:popIn .2s ease; max-height:90vh; overflow-y:auto;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; max-width: 480px; width: 92%;
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-md);
     }
-    @keyframes popIn { from{transform:scale(.94);opacity:0;} to{transform:scale(1);opacity:1;} }
-    .modal h3 { font-family:'Syne',sans-serif; font-size:18px; font-weight:700; margin-bottom:6px; }
-    .modal-sub { font-size:13px; color:var(--text-muted); margin-bottom:20px; }
-    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    @media(max-width:480px){ .form-row {grid-template-columns:1fr;} }
-    .field { display:flex; flex-direction:column; gap:5px; margin-bottom:12px; }
-    .field label { font-size:12px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:.5px; }
+    @keyframes popIn { from{transform:scale(.92);opacity:0;} to{transform:scale(1);opacity:1;} }
+    .modal h3 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 6px; color: #FFF; }
+    .modal-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+    
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media(max-width:480px){ .form-row {grid-template-columns: 1fr;} }
+    
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .field label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; }
     .field input, .field select, .field textarea {
-      background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm);
-      padding:10px 12px; color:var(--text); font-family:'Inter',sans-serif; font-size:14px; outline:none; transition:border-color .2s; width:100%;
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 12px 14px; color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; outline: none; transition: border-color .2s; width: 100%;
     }
-    .field input::placeholder, .field textarea::placeholder { color:var(--text-muted); }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color:var(--accent); }
-    .field select { appearance:none; cursor:pointer; }
-    .field select option { background:var(--bg-card); }
-    .field textarea { resize:vertical; min-height:72px; }
-    .modal-footer { display:flex; gap:10px; justify-content:flex-end; margin-top:16px; }
+    .field input::placeholder, .field textarea::placeholder { color: rgba(142,154,134,0.5); }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .field select { appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%238E9A86' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+    .field select option { background: var(--bg-card); }
+    .field textarea { resize: vertical; min-height: 84px; }
+    .modal-footer { display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px; }
 
     /* TOAST */
     .toast {
-      position:fixed; bottom:24px; right:24px;
-      background:var(--bg-card2); border:1px solid var(--accent);
-      border-radius:var(--radius-sm); padding:12px 18px;
-      font-size:13px; color:var(--text); z-index:300;
-      display:none; max-width:320px;
+      position: fixed; bottom: 32px; right: 32px; background: var(--bg-card2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 20px; font-size: 13px; color: var(--text); z-index: 300;
+      display: none; max-width: 340px; box-shadow: var(--shadow-md);
     }
-    .toast.show { display:block; animation:slideUp .25s ease; }
-    @keyframes slideUp { from{transform:translateY(10px);opacity:0;} to{transform:translateY(0);opacity:1;} }
+    .toast.show { display: block; animation: slideUp .3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    @keyframes slideUp { from{transform:translateY(12px);opacity:0;} to{transform:translateY(0);opacity:1;} }
 
-    footer { border-top:1px solid var(--border); padding:32px 24px; text-align:center; color:var(--text-muted); font-size:12px; line-height:2; }
-    footer strong { color:var(--text); }
-    @media(max-width:768px){ .header-actions .btn-ghost{display:none;} }
+    footer { border-top: 1px solid var(--border); padding: 40px 24px; text-align: center; color: var(--text-muted); font-size: 12px; line-height: 2; background: #070B0E; }
+    footer strong { color: #FFF; font-weight: 600; }
+    @media(max-width:768px){ .header-actions .btn-ghost{display:none;} header{padding:0 16px;} }
   </style>
 </head>
 <body>
@@ -250,7 +277,7 @@
 <section class="hero">
   <p class="hero-eyebrow">✦ Servicios para el hogar en Córdoba</p>
   <h1>El profesional que<br/>necesitás, <em>ahora</em></h1>
-  <p class="hero-sub">Cerrajeros, electricistas, plomeros y carpinteros verificados cerca tuyo. Sin intermediarios, sin vueltas.</p>
+  <p class="hero-sub">Cerrajeros, electricistas, plomeros y carpinteros verificados cerca tuyo. Sin intermediarios, sin comisiones.</p>
   <div class="location-bar" onclick="openModal('location')">
     <span class="loc-icon">📍</span>
     <span class="loc-text" id="locationText">¿Dónde necesitás el servicio?</span>
@@ -258,8 +285,8 @@
   </div>
   <div class="trust">
     <span class="trust-item"><span class="dot">●</span> Profesionales verificados</span>
-    <span class="trust-item"><span class="dot">●</span> Contacto directo sin intermediarios</span>
-    <span class="trust-item"><span class="dot">●</span> Sin costo de búsqueda</span>
+    <span class="trust-item"><span class="dot">●</span> Contacto directo sin vueltas</span>
+    <span class="trust-item"><span class="dot">●</span> Sin costo de intermediación</span>
   </div>
 </section>
 
@@ -269,44 +296,44 @@
     <span class="section-link" onclick="clearFilter()">Ver todos →</span>
   </div>
   <div class="services-grid">
-    <div class="service-card" style="--card-color:#F5A623;--icon-bg:rgba(245,166,35,.12)" onclick="filterBy('cerrajeria')">
+    <div class="service-card" style="--card-color:#FF9F1C;--icon-bg:rgba(255,159,28,0.08)" onclick="filterBy('cerrajeria')">
       <div class="service-icon">🔑</div><div class="service-name">Cerrajería</div>
-      <div class="service-desc">Apertura de puertas, chapas, duplicado de llaves</div>
+      <div class="service-desc">Apertura de puertas, cerraduras, copias de llaves urgentes</div>
       <span class="service-badge urgent">Urgencias 24 hs</span>
     </div>
-    <div class="service-card" style="--card-color:#3ECFA4;--icon-bg:rgba(62,207,164,.12)" onclick="filterBy('electricidad')">
+    <div class="service-card" style="--card-color:#2EC4B6;--icon-bg:rgba(46,196,182,0.08)" onclick="filterBy('electricidad')">
       <div class="service-icon">⚡</div><div class="service-name">Electricidad</div>
-      <div class="service-desc">Instalaciones, tableros, iluminación, cortes de luz</div>
+      <div class="service-desc">Cortocircuitos, instalaciones, térmicas y cableados generales</div>
       <span class="service-badge">Disponible hoy</span>
     </div>
-    <div class="service-card" style="--card-color:#5B9BF5;--icon-bg:rgba(91,155,245,.12)" onclick="filterBy('plomeria')">
+    <div class="service-card" style="--card-color:#3A86C8;--icon-bg:rgba(58,134,200,0.08)" onclick="filterBy('plomeria')">
       <div class="service-icon">🚿</div><div class="service-name">Plomería</div>
-      <div class="service-desc">Pérdidas, destape de cañerías, instalación sanitaria</div>
+      <div class="service-desc">Arreglo de filtraciones, destapes, griferías y cañerías</div>
       <span class="service-badge urgent">Urgencias 24 hs</span>
     </div>
-    <div class="service-card" style="--card-color:#C97A3A;--icon-bg:rgba(201,122,58,.12)" onclick="filterBy('carpinteria')">
+    <div class="service-card" style="--card-color:#E76F51;--icon-bg:rgba(231,111,81,0.08)" onclick="filterBy('carpinteria')">
       <div class="service-icon">🪚</div><div class="service-name">Carpintería</div>
-      <div class="service-desc">Muebles a medida, reparaciones, puertas y marcos</div>
+      <div class="service-desc">Arreglo de aberturas, muebles a medida, marcos y placas</div>
       <span class="service-badge">Programado</span>
     </div>
-    <div class="service-card" style="--card-color:#A78BFA;--icon-bg:rgba(167,139,250,.12)" onclick="filterBy('pintura')">
+    <div class="service-card" style="--card-color:#9B5DE5;--icon-bg:rgba(155,93,229,0.08)" onclick="filterBy('pintura')">
       <div class="service-icon">🖌️</div><div class="service-name">Pintura</div>
-      <div class="service-desc">Interior, exterior, texturado, frentes y locales</div>
+      <div class="service-desc">Interiores, revestimiento plástico, frentes y aberturas</div>
       <span class="service-badge">Disponible hoy</span>
     </div>
-    <div class="service-card" style="--card-color:#F472B6;--icon-bg:rgba(244,114,182,.12)" onclick="filterBy('gasista')">
+    <div class="service-card" style="--card-color:#F15BB5;--icon-bg:rgba(241,91,181,0.08)" onclick="filterBy('gasista')">
       <div class="service-icon">🔥</div><div class="service-name">Gasista</div>
-      <div class="service-desc">Instalación de artefactos, pérdidas, certificaciones</div>
+      <div class="service-desc">Instalaciones matriculadas, pérdidas, estufas y calefones</div>
       <span class="service-badge urgent">Urgencias 24 hs</span>
     </div>
-    <div class="service-card" style="--card-color:#34D399;--icon-bg:rgba(52,211,153,.12)" onclick="filterBy('jardineria')">
+    <div class="service-card" style="--card-color:#00F5D4;--icon-bg:rgba(0,245,212,0.08)" onclick="filterBy('jardineria')">
       <div class="service-icon">🌿</div><div class="service-name">Jardinería</div>
-      <div class="service-desc">Corte de césped, poda, diseño de jardines</div>
+      <div class="service-desc">Mantenimiento de parques, desmalezado y podas de estación</div>
       <span class="service-badge">Disponible hoy</span>
     </div>
-    <div class="service-card" style="--card-color:#FB923C;--icon-bg:rgba(251,146,60,.12)" onclick="filterBy('albanileria')">
+    <div class="service-card" style="--card-color:#EE4266;--icon-bg:rgba(238,66,102,0.08)" onclick="filterBy('albanileria')">
       <div class="service-icon">🧱</div><div class="service-name">Albañilería</div>
-      <div class="service-desc">Reparaciones, revoques, construcción y reformas</div>
+      <div class="service-desc">Revoques, colocación de cerámicos, humedad y reformas</div>
       <span class="service-badge">Programado</span>
     </div>
   </div>
@@ -316,10 +343,10 @@
   <div class="banner-inner">
     <div class="banner-icon">🚨</div>
     <div class="banner-text">
-      <h3>¿Emergencia ahora mismo?</h3>
-      <p>Cerrajeros, gasistas y plomeros disponibles <strong>las 24 horas</strong>, los 365 días del año. Contacto directo con el profesional más cercano.</p>
+      <h3>¿Emergencia habitacional ahora?</h3>
+      <p>Localizá cerrajeros, gasistas y plomeros con atención activa <strong>las 24 horas</strong> en Córdoba. Contacto directo por llamada o WhatsApp.</p>
     </div>
-    <button class="btn-primary" onclick="filterBy('cerrajeria')">Ver urgencias →</button>
+    <button class="btn-danger" onclick="filterBy('cerrajeria')">Ver Guardias Activas →</button>
   </div>
 </div>
 
@@ -340,38 +367,38 @@
     <div class="chip" onclick="filterBy('albanileria',this)">🧱 Albañilería</div>
   </div>
   <div class="swimlane" id="prosSwimlane">
-    <div class="loading-state"><div class="spinner"></div> Cargando profesionales…</div>
+    <div class="loading-state"><div class="spinner"></div> Cargando profesionales en tiempo real…</div>
   </div>
 </section>
 
 <section class="section">
   <div class="section-header"><h2 class="section-title">¿Cómo funciona?</h2></div>
   <div class="how-grid">
-    <div class="how-card"><div class="how-number">01</div><h4>Elegí el servicio</h4><p>Seleccioná qué tipo de trabajo necesitás. Sin formularios largos, sin vueltas.</p></div>
-    <div class="how-card"><div class="how-number">02</div><h4>Contactá al profesional</h4><p>Llamá directamente o escribile por WhatsApp. Vos manejás los tiempos.</p></div>
-    <div class="how-card"><div class="how-number">03</div><h4>Listo, viene a tu casa</h4><p>Acordás precio y horario directo con el profesional. Sin comisiones.</p></div>
+    <div class="how-card"><div class="how-number">01</div><h4>Elegí el rubro</h4><p>Seleccioná qué tipo de trabajo necesitás resolver en tu hogar de forma directa.</p></div>
+    <div class="how-card"><div class="how-number">02</div><h4>Revisá perfiles</h4><p>Llamá o chateá por WhatsApp de forma transparente con el profesional libre.</p></div>
+    <div class="how-card"><div class="how-number">03</div><h4>Coordiná directo</h4><p>Acordás presupuestos, días y horarios de visita sin comisiones ocultas.</p></div>
   </div>
 </section>
 
 <div class="modal-overlay" id="agregar" onclick="closeMod('agregar',event)">
   <div class="modal">
     <h3>Publicar mi servicio</h3>
-    <p class="modal-sub">Completá tus datos y aparecés para todos. Es gratis.</p>
+    <p class="modal-sub">Completá tus datos para empezar a recibir llamados. Es gratuito.</p>
     <div class="form-row">
       <div class="field">
-        <label>Nombre completo *</label>
+        <label>Nombre y Apellido *</label>
         <input type="text" id="f_nombre" placeholder="Ej: Marcelo Ruiz"/>
       </div>
       <div class="field">
-        <label>Teléfono / WhatsApp *</label>
+        <label>Número de celular *</label>
         <input type="tel" id="f_telefono" placeholder="Ej: 3516001234"/>
       </div>
     </div>
     <div class="form-row">
       <div class="field">
-        <label>Oficio *</label>
+        <label>Oficio / Rubro *</label>
         <select id="f_oficio">
-          <option value="">— Elegí uno —</option>
+          <option value="">— Seleccionar —</option>
           <option value="cerrajeria">🔑 Cerrajería</option>
           <option value="electricidad">⚡ Electricidad</option>
           <option value="plomeria">🚿 Plomería</option>
@@ -383,19 +410,19 @@
         </select>
       </div>
       <div class="field">
-        <label>Zona de trabajo</label>
-        <input type="text" id="f_zona" placeholder="Ej: Nueva Córdoba, Centro"/>
+        <label>Zonas de cobertura</label>
+        <input type="text" id="f_zona" placeholder="Ej: Nueva Córdoba, Alberdi, Centro"/>
       </div>
     </div>
     <div class="field">
-      <label>Descripción</label>
-      <textarea id="f_desc" placeholder="Contá qué hacés, años de experiencia, especialidades…"></textarea>
+      <label>Descripción del servicio</label>
+      <textarea id="f_desc" placeholder="Contá tu experiencia, tipos de trabajos, marcas con las que trabajás..."></textarea>
     </div>
     <div class="field">
-      <label>¿Atendés urgencias 24 hs?</label>
+      <label>¿Disponibilidad para Urgencias 24 hs?</label>
       <select id="f_urgencia">
-        <option value="no">No</option>
-        <option value="si">Sí, atiendo emergencias</option>
+        <option value="no">No, solo horarios comerciales</option>
+        <option value="si">Sí, atiendo guardias/emergencias nocturnas</option>
       </select>
     </div>
     <div class="modal-footer">
@@ -407,15 +434,15 @@
 
 <div class="modal-overlay" id="location" onclick="closeMod('location',event)">
   <div class="modal">
-    <h3>Tu ubicación</h3>
-    <p class="modal-sub">Ingresá tu dirección para ver profesionales cerca tuyo.</p>
+    <h3>Fijar tu Ubicación</h3>
+    <p class="modal-sub">Ingresá tu zona o barrio para priorizar profesionales en tu cercanía.</p>
     <div class="field">
-      <label>Dirección</label>
-      <input type="text" id="f_loc" placeholder="Ej: Av. Vélez Sarsfield 869, Nueva Córdoba"/>
+      <label>Barrio / Dirección</label>
+      <input type="text" id="f_loc" placeholder="Ej: Nueva Córdoba"/>
     </div>
     <div class="modal-footer">
       <button class="btn-ghost" onclick="document.getElementById('location').classList.remove('open')">Cancelar</button>
-      <button class="btn-primary" onclick="guardarLocation()">Confirmar</button>
+      <button class="btn-primary" onclick="guardarLocation()">Fijar Zona</button>
     </div>
   </div>
 </div>
@@ -423,14 +450,14 @@
 <div class="toast" id="toast"></div>
 
 <footer>
-  <strong>ServiHogar</strong> — Servicios para el hogar en Córdoba, Argentina<br/>
-  Cerrajería · Electricidad · Plomería · Carpintería · Pintura · Gasista · Jardinería · Albañilería<br/><br/>
-  <span style="opacity:.5">© 2026 ServiHogar. Todos los derechos reservados.</span>
+  <strong>ServiHogar Córdoba</strong> — Plataforma directa de oficios domésticos<br/>
+  Cerrajería · Electricidad · Plomería · Carpintería · Pintura · Gasistas Matriculados · Jardinería · Albañilería<br/><br/>
+  <span style="opacity:.4">© 2026 ServiHogar. Conexión libre de comisiones para el hogar.</span>
 </footer>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getFirestore, collection, addDoc, onSnapshot }
+  import { getFirestore, collection, setDoc, doc, onSnapshot }
     from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -459,7 +486,6 @@
   let TODOS = [];
   let activeFilter = null;
 
-  // ── FUNCIÓN ANTI-XSS (Limpia texto inyectado) ──
   function escapeHTML(str) {
     if (!str) return '';
     return str.replace(/[&<>'"]/g, 
@@ -467,11 +493,10 @@
     );
   }
 
-  // ── RENDER ──
   function renderPros(list) {
     const el = document.getElementById('prosSwimlane');
     if (!list.length) {
-      el.innerHTML = '<p style="color:var(--text-muted);padding:20px 0;font-size:14px;">No hay profesionales en esta categoría todavía. ¡Publicá el tuyo!</p>';
+      el.innerHTML = '<p style="color:var(--text-muted);padding:32px 8px;font-size:14px;">No hay profesionales publicados en este segmento todavía. ¡Sé el primero!</p>';
       return;
     }
     el.innerHTML = list.map(p => {
@@ -479,9 +504,9 @@
       const label   = CAT_LABEL[p.cat] || p.cat;
       const tel    = (p.telefono || '').replace(/\D/g,'');
       const waTel  = '549' + tel;
-      const waMsg  = encodeURIComponent(`Hola ${escapeHTML(p.nombre)}, te contacto desde ServiHogar. Necesito un servicio de ${label}.`);
-      const urgBadge = p.urgencia === 'si' ? '<span class="badge-urgencia">🚨 24 hs</span>' : '';
-      const nuevoTag = p.esNuevo ? '<span class="badge-nuevo">NUEVO</span>' : '';
+      const waMsg  = encodeURIComponent(`Hola ${escapeHTML(p.nombre)}, te encuentro en ServiHogar. Necesito consultar por un trabajo de ${label}.`);
+      const urgBadge = p.urgencia === 'si' ? '<span class="badge-urgencia">🚨 24h</span>' : '';
+      const nuevoTag = p.esNuevo ? '<span class="badge-nuevo">Nuevo</span>' : '';
       
       const nombreLimpio = escapeHTML(p.nombre);
       const zonaLimpia   = escapeHTML(p.zona);
@@ -493,18 +518,18 @@
           <div class="pro-avatar">${emoji}</div>
           <div class="pro-info">
             <div class="pro-name">${nombreLimpio} ${nuevoTag}</div>
-            <div class="pro-trade">${label}${zonaLimpia ? ' · '+zonaLimpia : ''}</div>
+            <div class="pro-trade">${label}${zonaLimpia ? ' · ' + zonaLimpia : ''}</div>
           </div>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;font-size:12px;">
-          <span style="color:var(--accent)">★★★★★</span>
+        <div class="pro-meta">
+          <span class="stars">★★★★★</span>
           ${urgBadge}
         </div>
-        ${descLimpia ? `<div class="pro-desc">${descLimpia}</div>` : ''}
+        ${descLimpia ? `<div class="pro-desc">${descLimpia}</div>` : `<div class="pro-desc" style="opacity:0.4;font-style:italic;">Sin descripción adicional del servicio provisto.</div>`}
         <div class="pro-actions">
           <a class="btn-call" href="tel:${tel}">📞 Llamar</a>
           <a class="btn-wsp" href="https://wa.me/${waTel}?text=${waMsg}" target="_blank">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
             WhatsApp
           </a>
         </div>
@@ -512,7 +537,6 @@
     }).join('');
   }
 
-  // ── ESCUCHAR FIRESTORE EN TIEMPO REAL ──
   const q = collection(db, 'profesionales');
   onSnapshot(q, (snapshot) => {
     const ahora = Date.now();
@@ -525,7 +549,6 @@
     renderPros(lista);
   });
 
-  // ── GUARDAR EN FIRESTORE ──
   window.guardarNegocio = async function() {
     const nombre   = document.getElementById('f_nombre').value.trim();
     const telefono = document.getElementById('f_telefono').value.trim();
@@ -535,36 +558,41 @@
     const urgencia = document.getElementById('f_urgencia').value;
 
     if (!nombre || !telefono || !cat) {
-      showToast('⚠️ Completá nombre, teléfono y oficio.');
+      showToast('⚠️ Completá los campos obligatorios: Nombre, Teléfono y Oficio.');
       return;
     }
-    if (!/^\d{7,15}$/.test(telefono.replace(/[\s\-\(\)]/g,''))) {
-      showToast('⚠️ El teléfono debe tener solo números.');
+    
+    const numLimpio = telefono.replace(/[\s\-\(\)]/g, '');
+    if (!/^\d{7,15}$/.test(numLimpio)) {
+      showToast('⚠️ Ingresá un número de celular válido sin espacios ni guiones.');
       return;
     }
 
     const btn = document.getElementById('btnPublicar');
-    btn.textContent = 'Publicando…'; btn.disabled = true;
+    btn.textContent = 'Procesando registro…'; btn.disabled = true;
+
+    // ID personalizado semántico limpio y legible
+    const idPersonalizado = (nombre.toLowerCase().replace(/[^a-z0-9]/g, '-') + '-' + numLimpio);
 
     try {
-      await addDoc(collection(db, 'profesionales'), {
-        nombre, telefono, cat, zona, desc, urgencia,
+      await setDoc(doc(db, 'profesionales', idPersonalizado), {
+        nombre, telefono: numLimpio, cat, zona, desc, urgencia,
         creado: new Date()
       });
+      
       ['f_nombre','f_telefono','f_zona','f_desc'].forEach(id => document.getElementById(id).value = '');
       document.getElementById('f_oficio').value = '';
       document.getElementById('f_urgencia').value = 'no';
       document.getElementById('agregar').classList.remove('open');
-      showToast('✅ ¡Servicio publicado! Ya te ven todos.');
+      showToast('✅ ¡Servicio publicado con éxito en ServiHogar!');
       filterBy(cat);
     } catch(e) {
-      showToast('❌ Error al publicar. Intentá de nuevo.');
+      showToast('❌ Error en los servidores. Intentá nuevamente.');
       console.error(e);
     }
     btn.textContent = 'Publicar ahora'; btn.disabled = false;
   };
 
-  // ── FILTROS ──
   window.filterBy = function(cat, chipEl) {
     activeFilter = cat;
     const lista = cat ? TODOS.filter(p => p.cat === cat) : TODOS;
@@ -573,12 +601,11 @@
     if (chipEl) { chipEl.classList.add('active'); return; }
     document.querySelectorAll('.chip').forEach(c => {
       if (!cat && c.textContent.trim() === 'Todos') c.classList.add('active');
-      if (cat && c.textContent.toLowerCase().includes(cat.slice(0,5))) c.classList.add('active');
+      if (cat && c.textContent.toLowerCase().includes(cat.slice(0,4))) c.classList.add('active');
     });
   };
   window.clearFilter = () => window.filterBy(null);
 
-  // ── BÚSQUEDA ──
   window.handleSearch = function(val) {
     const q = val.toLowerCase().trim();
     if (!q) { renderPros(activeFilter ? TODOS.filter(p=>p.cat===activeFilter) : TODOS); return; }
@@ -590,22 +617,19 @@
     ));
   };
 
-  // ── TOOL EMOJI ROTANTE ──
   const toolEmojis = ['🔧','🔑','⚡','🚿','🪚','🔥','🖌️','🌿','🧱'];
   let ti = 0;
-  setInterval(() => { ti=(ti+1)%toolEmojis.length; document.getElementById('searchTool').textContent=toolEmojis[ti]; }, 1600);
-
+  setInterval(() => { ti=(ti+1)%toolEmojis.length; document.getElementById('searchTool').textContent=toolEmojis[ti]; }, 1500);
 </script>
 
 <script>
-  // funciones no-module
   function openModal(which) {
     if (which==='agregar')  document.getElementById('agregar').classList.add('open');
     if (which==='location') document.getElementById('location').classList.add('open');
   }
   function guardarLocation() {
     const v = document.getElementById('f_loc').value.trim();
-    if (v) { document.getElementById('locationText').textContent = v; showToast('📍 Ubicación guardada: '+v); }
+    if (v) { document.getElementById('locationText').textContent = 'Priorizando: ' + v; showToast('📍 Zona establecida en: '+v); }
     document.getElementById('location').classList.remove('open');
   }
   function closeMod(id, e) {
@@ -616,7 +640,7 @@
     const t = document.getElementById('toast');
     t.textContent = msg; t.className = 'toast show';
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { t.className = 'toast'; }, 3500);
+    toastTimer = setTimeout(() => { t.className = 'toast'; }, 4000);
   }
 </script>
 </body>
